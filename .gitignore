@@ -1,0 +1,10 @@
+# Local Test-Trainer backups (redundant snapshots)
+*.backup-*.html
+
+# Claude Code local config & skills
+.claude/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp

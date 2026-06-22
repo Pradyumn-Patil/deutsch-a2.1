@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Lösungen · Schreiben &amp; Prep-PDF · Deutsch A2.1</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><style>
+  :root{
+    --paper:#F3ECDD; --paper-2:#EAE0CB; --ink:#1C1814; --ink-soft:#46403a;
+    --red:#D14026; --blue:#23496E; --yellow:#E7B22B; --green:#3C7A4B;
+    --line:#1C1814; --shadow:6px 6px 0 var(--ink);
+    --disp:"Bricolage Grotesque",sans-serif; --serif:"Newsreader",Georgia,serif; --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:18px; line-height:1.6;
+    background-image:radial-gradient(var(--paper-2) 1.1px,transparent 1.1px);
+    background-size:11px 11px;
+  }
+  ::selection{background:var(--yellow);color:var(--ink)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+  /* use the desktop space: widen the whole app on large screens */
+  @media(min-width:1080px){.wrap{max-width:1240px}}
+  @media(min-width:1600px){.wrap{max-width:1380px}}
+  /* reading tabs stay a comfortable, centered column; only Üben uses the full width for its split-view */
+  @media(min-width:1080px){
+    #lernen,#test,#prep,#schreiben{max-width:1060px;margin-inline:auto}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{position:relative;padding:46px 0 26px;overflow:hidden}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--red);font-weight:700}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(42px,9vw,84px);line-height:.92;letter-spacing:-.02em;margin:.18em 0 .14em}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink-soft);max-width:30em}
+  .shapes{position:absolute;top:34px;right:6px;display:flex;gap:14px;align-items:center}
+  .shapes span{display:block}
+  .sq{width:34px;height:34px;background:var(--blue)}
+  .ci{width:34px;height:34px;border-radius:50%;background:var(--yellow)}
+  .tr{width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-bottom:34px solid var(--red)}
+  @media(max-width:560px){.shapes{display:none}}
+
+  .datebar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .pill{font-family:var(--mono);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    border:2.5px solid var(--ink);padding:7px 12px;background:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+  .pill.hot{background:var(--red);color:#fff}
+
+  /* ---------- TABS ---------- */
+  nav{position:sticky;top:0;z-index:20;display:flex;gap:0;margin:30px 0 34px;
+    border:3px solid var(--ink);box-shadow:var(--shadow);background:var(--paper)}
+  nav button{flex:1;font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.01em;
+    padding:15px 8px;background:transparent;border:none;border-right:3px solid var(--ink);cursor:pointer;color:var(--ink);
+    transition:background .15s,color .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+  nav button:last-child{border-right:none}
+  nav button .ic{font-size:18px}
+  nav button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  nav button:hover:not([aria-selected="true"]){background:var(--yellow)}
+
+  .panel{display:none;animation:rise .4s both}
+  .panel.on{display:block}
+  /* Üben split-view: Lernen reference pinned beside the drills on wide desktops */
+  .uben-wrap{display:block}
+  #ubenAside{display:none}
+  @media (min-width:1080px){
+    .uben-wrap{display:flex;gap:26px;align-items:flex-start}
+    .uben-wrap #ubenHost{flex:1 1 auto;min-width:0}
+    #ubenAside{display:block;flex:0 0 372px;position:sticky;top:74px;max-height:calc(100vh - 92px);overflow:auto;
+      background:var(--paper-2);border:2px solid var(--ink);border-radius:14px;padding:0 16px 16px}
+    #ubenAside .aside-head{position:sticky;top:0;background:var(--paper-2);padding:13px 0 9px;margin-bottom:4px;
+      font-family:var(--disp);font-weight:800;font-size:15px;border-bottom:2px solid var(--ink);z-index:2}
+    #ubenAside .aside-head .eni{font-weight:600;color:var(--ink-soft)}
+    #ubenRef .rule{font-size:14.5px;padding:9px 12px}
+    #ubenRef .hack,#ubenRef .tip,#ubenRef .warn{font-size:13px;padding:8px 12px;line-height:1.5}
+    #ubenRef table.g{font-size:12.5px}
+    #ubenRef table.g th,#ubenRef table.g td{padding:5px 7px}
+    #ubenRef h4{font-size:14.5px;margin:12px 0 5px}
+    #ubenRef .ex{font-size:13px}
+    #ubenRef .gl{font-size:12.5px}
+    #ubenRef p{font-size:13.5px}
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- SECTION TITLES ---------- */
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:6px}
+  h2.big{font-family:var(--disp);font-weight:800;font-size:clamp(26px,5vw,38px);line-height:1;letter-spacing:-.01em;margin-bottom:8px}
+  .lead{color:var(--ink-soft);font-style:italic;margin-bottom:26px;max-width:34em}
+  .en{display:block;font-family:var(--mono);font-size:12.5px;font-weight:500;font-style:normal;color:var(--blue);letter-spacing:0;margin-top:7px;text-transform:none;line-height:1.5}
+  .eni{font-family:var(--mono);font-size:.8em;font-weight:500;color:inherit;opacity:.6;font-style:normal;letter-spacing:0;text-transform:none}
+
+  /* ---------- STUDY ACCORDION ---------- */
+  .topic{border:3px solid var(--ink);background:var(--paper);margin-bottom:16px;box-shadow:var(--shadow);overflow:hidden}
+  .topic>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:14px;
+    font-family:var(--disp);font-weight:700;font-size:20px;user-select:none}
+  .topic>summary::-webkit-details-marker{display:none}
+  .topic .num{font-family:var(--mono);font-size:14px;font-weight:700;background:var(--ink);color:var(--paper);
+    width:30px;height:30px;display:grid;place-items:center;flex:none}
+  .topic[open] .num{background:var(--red)}
+  .topic .chev{margin-left:auto;font-family:var(--mono);transition:transform .2s}
+  .topic[open] .chev{transform:rotate(45deg)}
+  .topic .body{padding:4px 22px 24px;border-top:2px dashed var(--ink)}
+  .topic .body h4{font-family:var(--disp);font-weight:700;margin:18px 0 6px;font-size:17px}
+  .rule{background:var(--paper-2);border-left:5px solid var(--blue);padding:12px 16px;margin:10px 0;font-size:17px}
+  .ex{font-style:italic;margin:5px 0;padding-left:24px;position:relative}
+  .ex::before{content:"✓";position:absolute;left:0;color:var(--green);font-style:normal;font-weight:700}
+  .warn{background:#fbeee9;border:2px solid var(--red);padding:11px 15px;margin:12px 0;font-size:16px}
+  .warn b{color:var(--red)}
+  b.k{color:var(--blue)}
+  table.g{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px;font-family:var(--mono);font-weight:500}
+  table.g th,table.g td{border:2px solid var(--ink);padding:7px 9px;text-align:left}
+  table.g th{background:var(--ink);color:var(--paper);font-weight:700}
+  table.g td:first-child{background:var(--paper-2);font-weight:700}
+  .em{color:var(--red);font-weight:700}
+  .gl{display:block;font-style:italic;color:#5e544a;font-size:15px;line-height:1.5;margin:3px 0 7px}
+  .gl::before{content:"🇬🇧 ";font-style:normal}
+  .hack{background:#fdf3d6;border-left:5px solid var(--yellow);padding:11px 15px;margin:12px 0;font-size:15.5px;line-height:1.55}
+  .hack b{color:#9a6b12}
+  .hack .e{display:block;color:#6a5d3c;font-style:italic;margin-top:3px}
+  .tip{background:#e9eff6;border-left:5px solid var(--blue);padding:11px 15px;margin:12px 0;font-size:15.5px;line-height:1.55}
+  .tip b{color:var(--blue)}
+  .tip .e{display:block;color:#4c5a6b;font-style:italic;margin-top:3px}
+
+  /* ---------- TEST ---------- */
+  .scoreboard{position:sticky;top:78px;z-index:10;border:3px solid var(--ink);background:var(--yellow);
+    box-shadow:var(--shadow);padding:14px 18px;margin-bottom:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .scoreboard .stat{font-family:var(--mono);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+  .scoreboard .stat b{font-size:22px}
+  .bar{flex:1;min-width:120px;height:16px;border:2.5px solid var(--ink);background:var(--paper);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+  .scoreboard button{margin-left:auto}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .chip{font-family:var(--mono);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+    border:2.5px solid var(--ink);background:var(--paper);padding:7px 12px;cursor:pointer;transition:all .12s}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .chip:hover:not([aria-pressed="true"]){background:var(--blue);color:#fff;border-color:var(--blue)}
+
+  .q{border:3px solid var(--ink);background:var(--paper);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:20px}
+  .q .meta{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .q .tag{font-family:var(--mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    background:var(--blue);color:#fff;padding:3px 8px}
+  .q .qn{font-family:var(--mono);font-size:12px;color:var(--ink-soft);font-weight:700}
+  .q .prompt{font-size:18.5px;margin-bottom:14px}
+  .q .mymistake{background:#fbeae6;border:2px solid var(--red);border-left:6px solid var(--red);padding:9px 13px;margin:-2px 0 14px;font-size:14px;line-height:1.55}
+  .q .mymistake .ttl{display:block;font-family:var(--mono);font-weight:700;color:var(--red);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .q .mymistake .e{display:block;color:var(--ink-soft);font-style:italic;font-size:12.5px;margin-top:3px}
+  .q .mymistake b{color:var(--red)}
+  .gaptext{font-size:19px;line-height:2.1}
+  input.gap{font-family:var(--mono);font-weight:700;font-size:16px;width:8.5em;text-align:center;
+    border:none;border-bottom:3px solid var(--ink);background:transparent;padding:3px 4px;color:var(--ink)}
+  input.gap:focus{outline:none;background:var(--yellow)}
+  input.gap.ok{border-color:var(--green);color:var(--green)}
+  input.gap.no{border-color:var(--red);color:var(--red)}
+  .opts{display:flex;flex-direction:column;gap:9px;margin-bottom:6px}
+  .opt{display:flex;align-items:center;gap:11px;border:2.5px solid var(--ink);padding:10px 14px;cursor:pointer;
+    font-size:17px;background:var(--paper);transition:background .12s;font-family:var(--serif)}
+  .opt:hover{background:var(--paper-2)}
+  .opt input{accent-color:var(--red);width:17px;height:17px}
+  .opt.ok{background:#e7f1e9;border-color:var(--green)}
+  .opt.no{background:#fbeae6;border-color:var(--red)}
+  textarea.open{width:100%;min-height:70px;font-family:var(--serif);font-size:17px;border:2.5px solid var(--ink);
+    background:var(--paper);padding:11px 13px;resize:vertical}
+  textarea.open:focus{outline:none;background:#fffdf6}
+
+  .qfoot{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{font-family:var(--disp);font-weight:700;font-size:15px;border:2.5px solid var(--ink);background:var(--paper);
+    padding:9px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s;color:var(--ink)}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.red{background:var(--red);color:#fff;border-color:var(--ink)}
+  .btn.practice{display:block;width:100%;text-align:center;margin-top:22px;background:var(--blue);color:#fff;border-color:var(--ink);font-size:16px;padding:13px}
+  .feedback{margin-top:14px;padding:12px 15px;border:2.5px solid var(--ink);font-size:16px;display:none}
+  .feedback.show{display:block;animation:pop .25s}
+  .feedback.good{background:#e7f1e9;border-color:var(--green)}
+  .feedback.bad{background:#fbeae6;border-color:var(--red)}
+  .feedback .lbl{font-family:var(--disp);font-weight:800;display:block;margin-bottom:3px}
+  .feedback.good .lbl{color:var(--green)}
+  .feedback.bad .lbl{color:var(--red)}
+  .feedback .sol{font-family:var(--mono);font-weight:700}
+  .selfmark{display:flex;gap:9px;margin-top:6px}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+
+  /* ---------- WORT FÜR WORT (word-by-word toggle) ---------- */
+  details.wb{margin:9px 0 2px;border:2px solid var(--blue);background:#eef3f8}
+  details.wb>summary{cursor:pointer;list-style:none;user-select:none;
+    font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--blue);padding:6px 11px;display:flex;align-items:center;gap:7px}
+  details.wb>summary::-webkit-details-marker{display:none}
+  details.wb>summary::before{content:"▸";font-size:12px}
+  details.wb[open]>summary::before{content:"▾"}
+  details.wb>summary:hover{background:#e2ebf4}
+  .wbbody{padding:2px 12px 12px}
+  .wbsent{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--ink);margin:3px 0 9px;font-size:16px}
+  .wbpairs{display:flex;flex-wrap:wrap;gap:6px 9px}
+  .wbp{font-family:var(--mono);font-size:13px;white-space:nowrap;background:var(--paper);border:1.5px solid #c9d4e0;padding:2px 7px}
+  .wbp .de{color:var(--ink);font-weight:700}
+  .wbp .ar{color:#9fb0c0;margin:0 1px}
+  .wbp .en{color:var(--blue)}
+  .wbnat{margin-top:10px;font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:15.5px}
+  .wbnat::before{content:"↳ ";font-style:normal;color:var(--green);font-weight:700}
+  /* always-visible word-by-word for the explanation line */
+  .wbx{margin:8px 0 2px;padding:8px 11px;border-left:3px solid var(--green);background:rgba(60,122,75,.07)}
+  .wbx .wbpairs .wbp{background:var(--paper);border-color:#bcd3c2}
+  .wbx .wbnat{margin-top:8px}
+  .shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+  .done{border:3px solid var(--ink);background:var(--blue);color:#fff;box-shadow:var(--shadow);padding:26px;text-align:center;display:none}
+  .done.show{display:block;animation:rise .4s}
+  .done h3{font-family:var(--disp);font-weight:800;font-size:30px;margin-bottom:8px}
+  .done .big{font-family:var(--disp);font-size:56px;font-weight:800;color:var(--yellow)}
+
+  /* ---------- SCHREIBEN ---------- */
+  .card{border:3px solid var(--ink);background:var(--paper);box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+  .prompts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+  .ptheme{font-family:var(--serif);font-style:italic;font-size:16px;border:2.5px solid var(--ink);padding:8px 13px;cursor:pointer;background:var(--paper)}
+  .ptheme[aria-pressed="true"]{background:var(--yellow)}
+  #thePrompt{font-size:20px;font-style:italic;border-left:5px solid var(--red);padding:6px 0 6px 16px;margin-bottom:14px}
+  .muster{background:#eef6ef;border-left:5px solid var(--green);padding:11px 15px;margin:0 0 14px;font-size:16px;line-height:1.6}
+  .muster .lbl{display:block;font-family:var(--disp);font-weight:800;font-size:14px;color:var(--green);margin-bottom:6px;letter-spacing:.01em}
+  .muster .txt{font-style:italic}
+  .muster .tag{display:block;margin-top:9px;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);font-style:normal}
+  textarea#essay{width:100%;min-height:200px;font-family:var(--serif);font-size:18px;line-height:1.7;
+    border:3px solid var(--ink);background:#fffdf6;padding:16px;resize:vertical}
+  textarea#essay:focus{outline:none}
+  .count{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink-soft);margin-top:8px;text-align:right}
+  .checklist{list-style:none;margin-top:12px;display:grid;gap:8px}
+  .checklist li{display:flex;gap:11px;align-items:flex-start;font-size:16px}
+  .checklist input{margin-top:5px;width:18px;height:18px;accent-color:var(--green);flex:none}
+  .phrases{columns:2;column-gap:24px;font-size:15.5px}
+  .phrases p{break-inside:avoid;margin-bottom:7px}
+  .phrases b{font-family:var(--mono);font-size:13px;color:var(--red)}
+  @media(max-width:560px){.phrases{columns:1}}
+
+  footer{text-align:center;margin-top:46px;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);letter-spacing:.04em}
+  footer b{color:var(--red)}
+</style><style>
+      @page{ size:A4; margin:13mm 12mm 15mm; }
+      @media print{
+        a[href]:after{content:""}
+      }
+      body{ background:var(--paper); background-image:none; font-size:14.5px; line-height:1.55; }
+      .wrap{ max-width:none; margin:0; padding:0 4px 10px; }
+      .q,.card,.muster,.topic{ box-shadow:none !important; }
+      .q{ border-width:2px; padding:14px 16px; margin-bottom:13px; break-inside:avoid; page-break-inside:avoid; }
+      .q .meta{ margin-bottom:8px; }
+      .muster,.mymistake,.exbox,.opts{ break-inside:avoid; }
+      .prompt{ font-size:16px; margin-bottom:9px; }
+      .gaptext{ font-size:16px; line-height:1.95; }
+      .fill{ font-family:var(--mono); font-weight:700; color:var(--green);
+             border-bottom:2.5px solid var(--green); padding:0 4px; background:rgba(60,122,75,.08); }
+      .alt{ font-family:var(--mono); font-size:.78em; color:var(--ink-soft); }
+      .opt{ padding:7px 12px; gap:9px; }
+      .opt.ok{ background:#e7f1e9; border-color:var(--green); }
+      .exbox{ background:#fdf3d6; border-left:5px solid var(--yellow); padding:9px 13px; margin-top:10px;
+              font-size:13.5px; line-height:1.5; }
+      .exbox b{ color:#9a6b12; }
+      .muster{ margin:4px 0 0; }
+      /* .q .tag (blue/white/uppercase) was leaking onto the green model-answer's grammar tag -> reset it */
+      .muster .tag{ background:transparent !important; color:var(--ink-soft) !important; display:block;
+        margin-top:9px; padding:0; font-family:var(--mono); font-size:12px; font-style:normal;
+        letter-spacing:0; text-transform:none; line-height:1.5; }
+      .muster .lbl{ background:transparent !important; }
+      .cover{ border:3px solid var(--ink); background:var(--paper-2); padding:26px 26px 22px; margin:6px 0 26px;
+              break-inside:avoid; }
+      .cover .kick{ font-family:var(--mono); font-size:12px; letter-spacing:.24em; text-transform:uppercase;
+                    color:var(--red); font-weight:700; }
+      .cover h1{ font-family:var(--disp); font-weight:800; font-size:40px; line-height:1; margin:8px 0 6px; }
+      .cover h1 em{ font-style:normal; color:var(--red); }
+      .cover p{ color:var(--ink-soft); font-style:italic; max-width:46em; }
+      .cover .pills{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+      .cover .pill{ font-family:var(--mono); font-size:11.5px; font-weight:700; text-transform:uppercase;
+                    border:2.5px solid var(--ink); padding:5px 10px; background:var(--paper); box-shadow:none; }
+      .cover .pill.hot{ background:var(--red); color:#fff; }
+      .secband{ font-family:var(--disp); font-weight:800; font-size:26px; margin:30px 0 4px;
+                border-bottom:4px solid var(--ink); padding-bottom:6px; break-after:avoid; page-break-after:avoid; }
+      .secband .num{ color:var(--red); }
+      .seclead{ color:var(--ink-soft); font-style:italic; margin:0 0 18px; max-width:46em; }
+      .pagebreak{ break-before:page; page-break-before:always; }
+      .checklist input,.phrases ~ *{}
+      .card{ border-width:2px; padding:16px 18px; }
+      footer{ margin-top:26px; }
+    </style></head><body>
+      <div class="wrap">
+        <div class="cover">
+          <div class="kick">Deutsch A2.1 · Test I · Lösungen</div>
+          <h1>Schreiben &amp; <em>Prep-PDF</em><br>Lösungsheft</h1>
+          <p>Alle Musterlösungen zum Lesen — du musst die HTML-Datei nicht mehr öffnen.
+             <span class="eni" style="display:block;margin-top:4px">🇬🇧 All model answers to read — no need to open the HTML trainer. Focus: the writing part &amp; the official Prep-PDF practice set.</span></p>
+          <div class="pills">
+            <span class="pill hot">★ Test: Montag 22.06.2026</span>
+            <span class="pill">Textproduktion</span>
+            <span class="pill">Prep-PDF · 26 Aufgaben-Blöcke</span>
+          </div>
+        </div>
+
+        <div class="secband"><span class="num">A ·</span> Schreiben — Textproduktion</div>
+        <p class="seclead">Im Test schreibst du einen kurzen Text (¼–½ Seite). Hier sind alle Themen mit einem Musterbeispiel,
+           danach die Korrektur-Checkliste und nützliche Bausteine.
+           <span class="eni">🇬🇧 Pick a theme, copy the patterns, then self-check with the list.</span></p>
+        <div class="q solved"><div class="meta"><span class="tag">Thema</span></div><div class="prompt"><b>Meine Kindheit</b></div><div id="thePrompt" style="margin-bottom:12px">Erzähl von deiner Kindheit: Was durftest/musstest du? Was konntest du gut? (Modalverben im Präteritum + weil)</div><div class="muster"><span class="lbl">📝 Musterbeispiel <span class="eni">model answer</span></span><span class="txt">In <b class="k">meiner</b> Kindheit <b class="k">musste</b> ich oft Gemüse <b class="k">essen</b>, <b class="k">weil</b> es gut für die Gesundheit <b class="k">ist</b>, <b class="k">aber</b> es ist nicht so lecker für mich. Ich denke, <b class="k">dass</b> die Kindheit entspannt <b class="k">ist</b>.</span><span class="tag">🏅 Grammatik drin: Modalverb Präteritum (musste … essen) · Dativ „in meiner" · weil + dass (Verb am Ende) · aber</span></div></div><div class="q solved"><div class="meta"><span class="tag">Thema</span></div><div class="prompt"><b>Meine Arbeit / mein Beruf</b></div><div id="thePrompt" style="margin-bottom:12px">Beschreib deine Arbeit oder deinen Traumjob. Was denkst du über Homeoffice? (dass-Sätze + deine Meinung)</div><div class="muster"><span class="lbl">📝 Musterbeispiel <span class="eni">model answer</span></span><span class="txt">Ich arbeite als KI-Ingenieur. Ich denke, <b class="k">dass</b> meine Arbeit sehr interessant <b class="k">ist</b>, <b class="k">weil</b> es mir viel Geld <b class="k">gibt</b>.</span><span class="tag">🏅 Grammatik drin: dass + weil (beide Verb am Ende) · Dativ „mir" · Meinung (Ich denke, dass …)</span></div></div><div class="q solved"><div class="meta"><span class="tag">Thema</span></div><div class="prompt"><b>Sport & Gesundheit</b></div><div id="thePrompt" style="margin-bottom:12px">Welchen Sport magst du? Vergleiche zwei Sportarten. Was ist dir bei der Ernährung wichtig und warum? (Komparativ + weil)</div><div class="muster"><span class="lbl">📝 Musterbeispiel <span class="eni">model answer</span></span><span class="txt">Ich spiele gerne Fußball, <b class="k">weil</b> es sehr gut für das Herz <b class="k">ist</b>. Fußball und Schwimmen <b class="k">sind</b> beide gut für die Gesundheit, <b class="k">aber</b> Schwimmen ist <b class="k">schwieriger als</b> Fußball. Ich finde, <b class="k">dass</b> jeder Sport besser <b class="k">als</b> kein Sport <b class="k">ist</b>.</span><span class="tag">🏅 Grammatik drin: weil · Komparativ + als (×2) · Plural „sind" · dass-Satz (Verb am Ende)</span></div></div><div class="q solved"><div class="meta"><span class="tag">Thema</span></div><div class="prompt"><b>Studium & Uni</b></div><div id="thePrompt" style="margin-bottom:12px">Warum studierst du (oder lernst du Deutsch)? Was ist eine Herausforderung? (weil-Sätze + Wortschatz Studium)</div><div class="muster"><span class="lbl">📝 Musterbeispiel <span class="eni">model answer</span></span><span class="txt">Ich lerne Deutsch an <b class="k">der</b> Universität, <b class="k">weil</b> ich in Deutschland <b class="k">arbeite</b> und <b class="k">wohne</b>. Ich finde, <b class="k">dass</b> Sprachen lernen super <b class="k">ist</b>.</span><span class="tag">🏅 Grammatik drin: weil (Verb am Ende) · Dativ „an der / in" · und (2 Verben) · dass · Aktivität als Subjekt (Sprachen lernen)</span></div></div><div class="q solved"><div class="meta"><span class="tag">Thema</span></div><div class="prompt"><b>Gefühle & Alltag</b></div><div id="thePrompt" style="margin-bottom:12px">Wann freust du dich, wann ärgerst du dich? Wie fühlst du dich gerade? (reflexive Verben + wenn)</div><div class="muster"><span class="lbl">📝 Musterbeispiel <span class="eni">model answer</span></span><span class="txt">Ich <b class="k">fühle mich</b> gerade gut und entspannt. Ich <b class="k">ärgere mich</b>, <b class="k">wenn</b> der Bus zu spät <b class="k">kommt</b>. Ich <b class="k">freue mich</b>, <b class="k">wenn</b> ich meine Freunde und meine Familie <b class="k">treffe</b>. Manchmal <b class="k">fürchte ich mich</b>, <b class="k">wenn</b> ich allein im Dunkeln <b class="k">bin</b>.</span><span class="tag">🏅 Grammatik drin: reflexive Verben (mich) · wenn-Sätze (Verb am Ende) · fühlen/ärgern/freuen/fürchten</span></div></div>
+        <div class="card">
+      <h4 style="font-family:var(--disp);margin-bottom:10px">2 · Korrektur-Checkliste <span class="eni">correction checklist</span></h4>
+      <ul class="checklist">
+        <li><input type="checkbox"><span><b>Verbposition:</b> Im Hauptsatz steht das Verb auf Position 2? Nach <b class="k">weil/dass/wenn</b> am Ende? <span class="eni">(verb in position 2 in main clause; at the end after weil/dass/wenn)</span></span></li>
+        <li><input type="checkbox"><span><b>Perfekt:</b> Richtiges Hilfsverb (haben/sein)? Partizip am Satzende? <span class="eni">(right auxiliary haben/sein; participle at the end)</span></span></li>
+        <li><input type="checkbox"><span><b>Endungen:</b> Adjektive + Artikel im richtigen Kasus? Reflexivpronomen (mich/sich) korrekt? <span class="eni">(adjective/article endings &amp; reflexive pronouns correct)</span></span></li>
+        <li><input type="checkbox"><span><b>Groß-/Kleinschreibung:</b> Alle Nomen groß? Satzanfang groß? <span class="eni">(nouns &amp; sentence starts capitalised)</span></span></li>
+        <li><input type="checkbox"><span><b>Komma</b> vor weil/dass/wenn gesetzt? <span class="eni">(comma before weil/dass/wenn)</span></span></li>
+        <li><input type="checkbox"><span><b>Verbindungswörter</b> benutzt (weil, deshalb, und, aber)? <span class="eni">(used connectors)</span></span></li>
+      </ul>
+    </div>
+        <div class="card">
+      <h4 style="font-family:var(--disp);margin-bottom:10px">3 · Nützliche Bausteine <span class="eni">useful building blocks</span></h4>
+      <div class="phrases">
+        <p><b>START</b> Meiner Meinung nach… · Ich denke, dass…</p>
+        <p><b>GRUND</b> …, weil ich es wichtig finde. · Ich mache das gern, weil…</p>
+        <p><b>KINDHEIT</b> Als Kind durfte/musste ich… · Früher konnte ich…</p>
+        <p><b>MEINUNG</b> Ich finde, dass… · Mir ist wichtig, dass…</p>
+        <p><b>FOLGE</b> …, deshalb habe ich… · Aus diesem Grund…</p>
+        <p><b>VERGLEICH</b> … ist besser als… · genauso … wie…</p>
+        <p><b>GEFÜHL</b> Ich freue mich, wenn… · Ich ärgere mich über…</p>
+        <p><b>SCHLUSS</b> Zusammenfassend… · Deshalb mag ich…</p>
+      </div>
+    </div>
+
+        <div class="secband pagebreak"><span class="num">B ·</span> Prep-PDF — Wiederholungsspiel (gelöst)</div>
+        <p class="seclead">Die Original-Aufgaben aus dem »Wiederholungsspiel« deiner Lehrerin (ILIAS), in genau der Reihenfolge,
+           jetzt komplett gelöst. <span class="fill">Grün</span> = richtige Antwort, ✓ = richtige Wahl, ⚠️ = typischer Fehler den du vermeiden willst.
+           <span class="eni">🇬🇧 The official prep set, fully solved — green = the answer, ✓ = correct choice, ⚠️ = a common mistake to avoid.</span></p>
+        <div class="q solved"><div class="meta"><span class="tag">Perfekt</span></div><div class="prompt">Aufgabe 1+2 · Schreib im Perfekt: »Noa wohnt in Berlin und arbeitet als Ingenieurin. Sie wohnt in einer WG. Sie geht jeden Freitag mit ihren Freunden ins Kino.«</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Noa hat in Berlin gewohnt und (hat) als Ingenieurin gearbeitet. Sie hat in einer WG gewohnt. Sie ist jeden Freitag mit ihren Freunden ins Kino gegangen.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Noa <b>arbeitet</b> · <b>gat</b> · <b>hewhont</b> → ✓ Noa <b>hat</b> ... <b>gewohnt</b> und ... <b>gearbeitet</b>. 💡 Perfekt = haben + ge-...-t (arbeiten → gearbeitet), nie Präsens! <span class='e'>Perfect = haben + ge-...-t; never the present form.</span></div><div class="exbox"><b>💡</b> wohnen/arbeiten → <b>haben</b>; gehen = Bewegung → <b>sein</b> (ist gegangen). Partizip ans Satzende.</div></div><div class="q solved"><div class="meta"><span class="tag">Perfekt</span></div><div class="prompt">Aufgabe 3+4 · Schreib im Perfekt: »Noa fängt in Hamburg ein neues Studium an. Sie fährt mit dem Zug nach Hamburg. Tim hilft ihr bei der Wohnungssuche.«</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Noa hat in Hamburg ein neues Studium angefangen. Sie ist mit dem Zug nach Hamburg gefahren. Tim hat ihr bei der Wohnungssuche geholfen.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Sie <b>hat</b> nach Hamburg <b>geanfangt</b> → ✓ Sie <b>ist</b> nach Hamburg gefahren · angefangen. 💡 Bewegung (fahren/gehen/kommen) = <b>sein</b>; trennbar: <b>an-ge-fangen</b>; <b>nach</b> + Stadt. <span class='e'>Movement takes sein; ge goes in the middle; nach + city.</span></div><div class="exbox"><b>💡</b> anfangen (trennbar) → hat <b>an</b>gefangen; fahren = Bewegung → <b>ist</b> gefahren; helfen → hat geholfen (+ Dativ »ihr«).</div></div><div class="q solved"><div class="meta"><span class="tag">Nebensätze</span></div><div class="prompt">Aufgabe 5+6 · Verbinde mit »weil« (der Nebensatz ist die Begründung): »Die deutsche Bürokratie ist kompliziert. Man muss viele Dokumente beantragen.« · »Das Studium ist eine Herausforderung. Das Hochschulsystem ist neu.« · »Viele leben in WGs. Der Wohnungsmarkt in Freiburg ist herausfordernd.«</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Die deutsche Bürokratie ist kompliziert, weil man viele Dokumente beantragen muss. · Das Studium ist eine Herausforderung, weil das Hochschulsystem neu ist. · Viele leben in WGs, weil der Wohnungsmarkt in Freiburg herausfordernd ist.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Das Studium ist eine Herausforderung das Hochschulsystem neu <b>ist</b>. → ✓ Das Studium ist eine Herausforderung<b>, weil</b> das Hochschulsystem neu <b>ist</b>. 💡 Kein <b>weil</b> = kein Verb ans Ende. Immer Komma + <b>weil</b>, dann Verb zuletzt. <span class='e'>No »weil« = no verb-to-end. Always Komma + »weil«, then the verb goes last.</span></div><div class="exbox"><b>💡</b> Nach »weil« geht das konjugierte Verb (muss/ist) ans Ende; Komma vor »weil«.</div></div><div class="q solved"><div class="meta"><span class="tag">Nebensätze</span></div><div class="prompt">Aufgabe 7+8 · Begründe mit »weil«: »Warum braucht man einen Studierendenausweis?« · »Warum gibt es Stipendien?«</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Man braucht einen Studierendenausweis, weil man damit Vergünstigungen (Rabatte) bekommt. · Es gibt Stipendien, weil viele Studierende finanzielle Unterstützung brauchen.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ weil man eine Prüfung <b>schriben</b> → ✓ weil man eine Prüfung <b>schreibt</b>. 💡 Im weil-Satz geht das Verb ans Ende, bleibt aber konjugiert. <b>»Es gibt«</b> ist fest; <b>brauchen</b> braucht ein Objekt: <b>Geld</b>. <span class='e'>In a weil-clause the verb moves to the end but stays conjugated; »es gibt« is fixed; brauchen needs an object.</span></div><div class="exbox"><b>💡</b> Antwort mit »weil« + Verb am Ende (bekommt/brauchen).</div></div><div class="q solved"><div class="meta"><span class="tag">Modalverben</span></div><div class="gaptext">Aufgabe 9 · »dürfen« im Präteritum: ich <span class="fill">durfte</span>, du <span class="fill">durftest</span>, er/sie/es <span class="fill">durfte</span>, wir <span class="fill">durften</span>, ihr <span class="fill">durftet</span>, sie <span class="fill">durften</span>.</div><div class="exbox"><b>💡</b> Umlaut weg, -te dran: durf- → durfte. ich = er (keine Endung).</div></div><div class="q solved"><div class="meta"><span class="tag">Modalverben</span></div><div class="gaptext">Aufgabe 10 · »sollen« im Präteritum: ich <span class="fill">sollte</span>, du <span class="fill">solltest</span>, er/sie/es <span class="fill">sollte</span>, wir <span class="fill">sollten</span>, ihr <span class="fill">solltet</span>, sie <span class="fill">sollten</span>.</div><div class="exbox"><b>💡</b> sollen hat keinen Umlaut: soll- + -te → sollte.</div></div><div class="q solved"><div class="meta"><span class="tag">Modalverben</span></div><div class="gaptext">Aufgabe 11+12 · Präteritum: er <span class="fill">musste</span> (müssen), ich <span class="fill">konnte</span> (können), wir <span class="fill">durften</span> (dürfen), ihr <span class="fill">solltet</span> (sollen).</div><div class="exbox"><b>💡</b> musste, konnte, durften, solltet — Umlaut weg, -te + Endung. ich/er ohne Endung.</div></div><div class="q solved"><div class="meta"><span class="tag">Modalverben</span></div><div class="prompt">Aufgabe 13+14 · Bilde 4 Sätze: Was MUSSTEST / KONNTEST / DURFTEST / SOLLTEST du als Kind?</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Als Kind musste ich mein Zimmer aufräumen. Ich konnte gut schwimmen. Ich durfte am Wochenende lange spielen. Ich sollte jeden Tag Hausaufgaben machen.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ <b>Als Kind ich musste</b> · <b>durfe</b> → ✓ <b>Als Kind musste ich</b> · <b>durfte</b>. 💡 Nach »Als Kind« kommt das Verb auf Position 2, dann »ich«; Präteritum hat immer <b>-te-</b> drin, und ich = er (Zwillinge: musste, durfte). <span class='e'>After »Als Kind« the verb is in slot 2, then ich; Präteritum always keeps -te- inside, and ich and er share the same ending.</span></div><div class="exbox"><b>💡</b> Modalverb auf Position 2, Infinitiv am Ende; Präteritum ohne Umlaut.</div></div><div class="q solved"><div class="meta"><span class="tag">Modalverben</span></div><div class="gaptext">Aufgabe 15+16 · Am Nachmittag <span class="fill">musste</span> ich lernen, aber abends <span class="fill">durfte</span> ich fernsehen. Am Wochenende <span class="fill">wollte</span> ich am liebsten draußen Fußball spielen. (müssen / dürfen / wollen)</div><div class="exbox"><b>💡</b> musste (Pflicht), durfte (Erlaubnis), wollte (Wunsch).</div></div><div class="q solved"><div class="meta"><span class="tag">Modalverben</span></div><div class="gaptext">Aufgabe 17+18 · Früher <span class="fill">musste</span> ich immer viele Hausaufgaben machen. Ich hatte Klavierunterricht und <span class="fill">konnte</span> sehr gut spielen. Samstags <span class="fill">durfte</span> ich immer eine Stunde fernsehen. (müssen / können / dürfen)</div><div class="exbox"><b>💡</b> musste (had to), konnte (was able to), durfte (was allowed to — »erlaubt«).</div></div><div class="q solved"><div class="meta"><span class="tag">Verben+Objekte</span></div><div class="prompt">Aufgabe 19+20 · Welchen Kasus fordern »helfen«, »antworten«, »gratulieren«?</div><div class="opts"><div class="opt ok"><b style="color:var(--green)">✓</b><span>alle drei: Dativ (Wem?)</span></div><div class="opt"><span style="opacity:.35">○</span><span>alle drei: Akkusativ (Wen/Was?)</span></div><div class="opt"><span style="opacity:.35">○</span><span>Dativ + Akkusativ</span></div></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Ich helfe <b>den Mann</b> → ✓ Ich helfe <b>dem Mann</b>. 💡 Dativ-Club: <b>helfen, antworten, gratulieren</b>, danken, gehören, gefallen → immer Dativ (Wem?). <span class='e'>These verbs all answer 'to whom?', never 'whom?' — so Dativ, not Akkusativ.</span></div><div class="exbox"><b>💡</b> helfen, antworten, gratulieren sind reine Dativ-Verben (Wem?).</div></div><div class="q solved"><div class="meta"><span class="tag">Verben+Objekte</span></div><div class="gaptext">Aufgabe 21+22 · Possessivartikel: Noa hat <span class="fill">ihrem</span> Freund geholfen. Wir haben <span class="fill">unseren</span> Freunden geantwortet. Ich habe <span class="fill">meiner</span> Freundin zum Geburtstag gratuliert. (ihr- / unser- / mein-)</div><div class="exbox"><b>💡</b> helfen/antworten/gratulieren + Dativ: ihrem (m), unseren (Plural +n), meiner (f).</div></div><div class="q solved"><div class="meta"><span class="tag">Verben+Objekte</span></div><div class="prompt">Aufgabe 23+24 · Welche Objekte fordern »geben«, »erklären«, »schenken«?</div><div class="opts"><div class="opt"><span style="opacity:.35">○</span><span>nur Dativ</span></div><div class="opt"><span style="opacity:.35">○</span><span>nur Akkusativ</span></div><div class="opt ok"><b style="color:var(--green)">✓</b><span>Dativ (Person) + Akkusativ (Sache)</span></div></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Ich schenke <b>meinen Bruder</b> ein Buch → ✓ Ich schenke <b>meinem Bruder</b> ein Buch. 💡 geben/erklären/schenken: <b>Person = Dativ</b>, <b>Sache = Akkusativ</b>. <span class='e'>give/explain/gift take two objects: the PERSON is Dativ (wem?), the THING is Akkusativ (was?).</span></div><div class="exbox"><b>💡</b> Verben des Gebens: Person im Dativ, Sache im Akkusativ.</div></div><div class="q solved"><div class="meta"><span class="tag">Verben+Objekte</span></div><div class="gaptext">Aufgabe 25+26 · Possessivartikel: Noa hat <span class="fill">ihrem</span> Freund ein Buch gegeben. Tim hat <span class="fill">seiner</span> Schwester die Hausaufgaben erklärt. Wir haben <span class="fill">unseren</span> Kindern einen Ausflug geschenkt. (ihr- / sein- / unser-)</div><div class="exbox"><b>💡</b> Person im Dativ: ihrem (m), seiner (f), unseren (Plural +n).</div></div><div class="q solved"><div class="meta"><span class="tag">Verben+Objekte</span></div><div class="prompt">Aufgabe 27+28 · Bilde je einen Satz: »Das Buch / gehören / ich.« · »Er / gratulieren / sie / zum Geburtstag.« · »Wir / zuhören / er.« · »Ich / helfen / du.«</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Das Buch gehört mir. · Er gratuliert ihr zum Geburtstag. · Wir hören ihm zu. · Ich helfe dir.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Wir hören <b>ihn</b> zu → ✓ Wir hören <b>ihm</b> zu. 💡 Dativ endet auf -m: <b>er → ihm</b> (ich→mir, du→dir, sie→ihr). <span class='e'>Dative ends in -m: er becomes ihm, not ihn!</span></div><div class="exbox"><b>💡</b> Alle Dativ-Verben: ich→mir, sie→ihr, er→ihm, du→dir. (zuhören ist trennbar: hören … zu)</div></div><div class="q solved"><div class="meta"><span class="tag">Verben+Objekte</span></div><div class="prompt">Aufgabe 29+30 · Bilde je einen Satz: »Er / schenken / der Hund / das Spielzeug.« · »Ich / erklären / du / die Aufgabe.« · »Ihr / zeigen / der Mann / der Weg.«</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Er schenkt dem Hund das Spielzeug. · Ich erkläre dir die Aufgabe. · Ihr zeigt dem Mann den Weg.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Ihr zeigt dem Mann <b>der Weg</b>. → ✓ Ihr zeigt dem Mann <b>den Weg</b>. 💡 Person = Dativ (dem), Sache = Akkusativ; <b>der → den</b> bei maskulin. Person zuerst, dann Sache. <span class='e'>Person before thing; masculine accusative der becomes den.</span></div><div class="exbox"><b>💡</b> Person = Dativ (dem Hund, dir, dem Mann), Sache = Akkusativ (das Spielzeug, die Aufgabe, den Weg).</div></div><div class="q solved"><div class="meta"><span class="tag">Komparativ</span></div><div class="gaptext">Aufgabe 31+32 · Komparativ & Superlativ: wichtig → <span class="fill">wichtiger</span> → am <span class="fill">wichtigsten</span>; lang → <span class="fill">länger</span> → am <span class="fill">längsten</span>; gut → <span class="fill">besser</span> → am <span class="fill">besten</span>.</div><div class="exbox"><b>💡</b> wichtig (regelmäßig); lang → länger (Umlaut); gut → besser / am besten (unregelmäßig).</div></div><div class="q solved"><div class="meta"><span class="tag">Komparativ</span></div><div class="gaptext">Aufgabe 33+34 · Komparativ & Superlativ: schnell → <span class="fill">schneller</span> → am <span class="fill">schnellsten</span>; teuer → <span class="fill">teurer</span> → am <span class="fill">teuersten</span>; viel → <span class="fill">mehr</span> → am <span class="fill">meisten</span>.</div><div class="exbox"><b>💡</b> teuer → teurer (das »e« fällt weg); viel → mehr → am meisten (unregelmäßig).</div></div><div class="q solved"><div class="meta"><span class="tag">Komparativ</span></div><div class="gaptext">Aufgabe 35+36 · In meiner Freizeit gehe ich am <span class="fill">liebsten</span> zum Yoga (gern). Boxen ist <span class="fill">anstrengender</span> als Schwimmen (anstrengend). Leichtathletik ist am <span class="fill">anstrengendsten</span> (anstrengend).</div><div class="exbox"><b>💡</b> gern → am liebsten; anstrengend → anstrengender / am anstrengendsten.</div></div><div class="q solved"><div class="meta"><span class="tag">Komparativ</span></div><div class="prompt">Aufgabe 37+38 · Welche Bewegung magst du? Bilde 3 Sätze mit »gern«, »lieber«, »am liebsten«.</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Ich schwimme gern. Ich tanze lieber. Am liebsten fahre ich Fahrrad.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ <b>am liebsten ist</b> Basketball → ✓ <b>Am liebsten spiele ich</b> Basketball. 💡 Jeder Hauptsatz braucht ein Verb auf Position 2: am liebsten + VERB + ich, kein »ist«! Auch: <b>lang→länger</b>, <b>gut→besser→am besten</b>. <span class='e'>Every main clause needs a conjugated verb in position 2; after »am liebsten« comes the verb, then »ich« — no »ist«.</span></div><div class="exbox"><b>💡</b> gern – lieber – am liebsten; Verb bleibt auf Position 2 (Am liebsten <b>fahre</b> ich …).</div></div><div class="q solved"><div class="meta"><span class="tag">Nebensätze</span></div><div class="prompt">Aufgabe 39+40 · Was ist dir bei der Ernährung wichtig? Warum? Bilde 3 Sätze mit Begründung (»weil«).</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Mir ist Obst wichtig, weil es viele Vitamine hat. Ich esse wenig Zucker, weil Zucker ungesund ist. Ich trinke viel Wasser, weil es gut für den Körper ist.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ weil ich ... <b>gehen</b> → ✓ weil ich ... <b>gehe</b>. 💡 Nach »weil« bleibt das Verb konjugiert und steht am Ende; »<b>ins</b> Fitnessstudio«; ohne Vergleich »<b>wichtig</b>«, nicht wichtiger. <span class='e'>After »weil« the verb still agrees with »ich« and goes to the end; use »ins«; no comparison means plain »wichtig«.</span></div><div class="exbox"><b>💡</b> Begründung mit »weil« → Verb am Ende (hat/ist).</div></div><div class="q solved"><div class="meta"><span class="tag">Komparativ</span></div><div class="gaptext">Aufgabe 41+42 · Ich mag Schwimmen lieber <span class="fill">als</span> Joggen. Ich mag Schwimmen genauso gerne <span class="fill">wie</span> Radfahren.</div><div class="exbox"><b>💡</b> Komparativ (lieber) + <b>als</b>; Gleichheit (genauso gerne) + <b>wie</b>.</div></div><div class="q solved"><div class="meta"><span class="tag">Komparativ</span></div><div class="gaptext">Aufgabe 43+44 · Ich finde Ski fahren <span class="fill">spannender</span> <span class="fill">als</span> Tanzen (spannend). Ich denke, dass Kampfsportarten <span class="fill">am</span> <span class="fill">anstrengendsten</span> sind (anstrengend, Superlativ).</div><div class="exbox"><b>💡</b> spannender + als (Komparativ / Unterschied); am anstrengendsten (Superlativ).</div></div><div class="q solved"><div class="meta"><span class="tag">Nebensätze</span></div><div class="prompt">Aufgabe 45+46 · Erzähl mit »dass«, was Tom gesagt hat: Tom sagt: »Ich finde das Homeoffice produktiv und praktisch.« · Tom erzählt: »Gestern war ich bis 20.00 Uhr im Büro.«</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Tom hat gesagt, dass er das Homeoffice produktiv und praktisch findet. · Tom hat erzählt, dass er gestern bis 20.00 Uhr im Büro war.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Tom hat gesagt, dass <b>ich</b> das Homeoffice produktiv <b>finde</b> → ✓ Tom hat gesagt, dass <b>er</b> das Homeoffice produktiv und praktisch <b>findet</b>. 💡 Mit »dass«: ich → er, und das Verb fliegt ans ENDE. Nicht nur »dass« ankleben! <span class='e'>With »dass«: ich becomes er and the verb flies to the end - transform it, don't just glue »dass« on.</span></div><div class="exbox"><b>💡</b> dass-Satz: konjugiertes Verb (findet/war) ans Ende; »ich« → »er«.</div></div><div class="q solved"><div class="meta"><span class="tag">Nebensätze</span></div><div class="prompt">Aufgabe 47+48 · Was denkst du über deine Work-Life-Balance? Glaubst du, dass sich die Arbeitswelt verändern wird? (2 Sätze mit »dass«)</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Ich denke, dass meine Work-Life-Balance ziemlich gut ist. Ich glaube, dass sich die Arbeitswelt in Zukunft stark verändern wird.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ weil ich <b>arbeit hat</b> → ✓ weil ich <b>arbeite</b> (und <b>meine</b>, nicht meinem). 💡 Ein Satz = ein Verb; mit <b>dass</b>/<b>weil</b> steht das Verb am Ende. <span class='e'>One clause, one verb »arbeite« (no extra »hat«); »meine« is the Nominativ subject; dass/weil push the verb to the end.</span></div><div class="exbox"><b>💡</b> dass + Verb am Ende (ist / verändern wird).</div></div><div class="q solved"><div class="meta"><span class="tag">Reflexiv</span></div><div class="prompt">Aufgabe 49 · Antworte: Wie fühlst du dich gerade? Wann ärgerst du dich? Wann freust du dich? Wann fürchtest du dich?</div><div class="muster"><span class="lbl">✓ Musterlösung <span class="eni">model answer</span></span><span class="txt">Ich fühle mich gut. Ich ärgere mich, wenn der Bus zu spät kommt. Ich freue mich, wenn ich meine Freunde treffe. Ich fürchte mich, wenn ich allein im Dunkeln bin.</span></div><div class="mymistake"><span class="ttl">⚠️ Häufiger Fehler · common mistake</span>✗ Ich <b>fruhe mich entspanned</b>. → ✓ Ich <b>fühle mich entspannt</b>. 💡 <b>fühlen</b> = to feel, <b>freuen</b> = to be happy; reflexiv braucht »mich«. <span class='e'>Don't mix them up; spelling: »entspannt«.</span></div><div class="exbox"><b>💡</b> Reflexivpronomen (mich) direkt nach dem Verb; nach »wenn« geht das Verb ans Ende.</div></div>
+
+        <footer>Lösungsheft aus deinem Test-Trainer · <b>Du schaffst das!</b> 🍀 · 22.06.2026</footer>
+      </div></body></html>
